@@ -23,16 +23,11 @@ text contains NDJSON; optional where is {path: [key, ...], equals: value}; optio
 {
   "text": "{\"user\":{\"id\":1},\"ok\":true}\n{\"ok\":false}\n",
   "where": {
-    "path": [
-      "ok"
-    ],
+    "path": ["ok"],
     "equals": true
   },
   "select": {
-    "id": [
-      "user",
-      "id"
-    ]
+    "id": ["user", "id"]
   }
 }
 ```
@@ -52,8 +47,12 @@ An array of matching records or projected objects. Missing projected fields beco
 ## Library
 
 ```js
-import { run } from './index.mjs';
-const result = await run({"text":"{\"user\":{\"id\":1},\"ok\":true}\n{\"ok\":false}\n","where":{"path":["ok"],"equals":true},"select":{"id":["user","id"]}});
+import { run } from "./index.mjs";
+const result = await run({
+  text: '{"user":{"id":1},"ok":true}\n{"ok":false}\n',
+  where: { path: ["ok"], equals: true },
+  select: { id: ["user", "id"] },
+});
 ```
 
 The CLI accepts a UTF-8 JSON file path as its only argument, or reads JSON from standard input. It writes JSON to stdout. Invalid input produces an error on stderr and exit code 1. It does not modify input files.
