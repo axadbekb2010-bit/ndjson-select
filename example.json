@@ -1,0 +1,15 @@
+{
+  "text": "{\"user\":{\"id\":1},\"ok\":true}\n{\"ok\":false}\n",
+  "where": {
+    "path": [
+      "ok"
+    ],
+    "equals": true
+  },
+  "select": {
+    "id": [
+      "user",
+      "id"
+    ]
+  }
+}
